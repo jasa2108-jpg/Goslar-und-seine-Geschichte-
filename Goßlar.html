@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rammelsberg – Geschichte, Bergbau und Einfluss</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+}
+
+body{
+background:#f5f5f7;
+color:#1d1d1f;
+line-height:1.8;
+}
+
+/* Navigation */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(0,0,0,0.05);
+z-index:1000;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* Hero */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:url("https://harzspots.com/fileadmin/user_upload/partner/P0017/Bergwerk_Rammelsberg.jpeg?caption=Bergwerk+Rammelsberg") center/cover;
+color:black;
+padding:40px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+max-width:700px;
+}
+
+/* Sections */
+
+section{
+padding:120px 12%;
+}
+
+/* Glass cards */
+
+.glass{
+background:rgba(255,255,255,0.65);
+backdrop-filter:blur(16px);
+padding:40px;
+border-radius:20px;
+margin-bottom:40px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:20px;
+}
+
+/* Timeline */
+
+.timeline{
+border-left:3px solid #ddd;
+padding-left:30px;
+}
+
+.timeline-item{
+margin-bottom:40px;
+}
+
+/* Karte */
+
+#map{
+height:450px;
+border-radius:20px;
+}
+
+/* Animation */
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div>Rammelsberg Projekt</div>
+<div>
+<a href="#geschichte">Geschichte</a>
+<a href="#bergbau">Bergbau</a>
+<a href="#karte">Karte</a>
+<a href="#diagramme">Diagramme</a>
+<a href="#timeline">Zeitstrahl</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Der Rammelsberg</h1>
+<p>Ein Bergwerk, das die Entwicklung von Goslar, Braunschweig und der gesamten Region über Jahrhunderte geprägt hat.</p>
+</div>
+
+<section id="geschichte">
+
+<h2>Die historische Bedeutung des Rammelsbergs</h2>
+
+<div class="glass hidden">
+
+<p>
+Der Rammelsberg gehört zu den bedeutendsten Erzbergwerken Europas. Bereits im frühen Mittelalter entdeckte man dort große Erzvorkommen. Besonders Silber, Kupfer und Blei wurden über viele Jahrhunderte hinweg abgebaut. Diese Rohstoffe waren für die Wirtschaft und den Handel von enormer Bedeutung.
+</p>
+
+<p>
+Durch den Bergbau entwickelte sich die Region wirtschaftlich sehr stark. Viele Menschen zogen nach Goslar, um im Bergbau zu arbeiten oder von den wirtschaftlichen Möglichkeiten zu profitieren. Händler, Handwerker und Bergleute siedelten sich an, wodurch die Stadt schnell wuchs.
+</p>
+
+<p>
+Der Reichtum aus dem Bergbau führte jedoch auch zu politischen Spannungen. Verschiedene Städte und Fürsten wollten Einfluss auf die Einnahmen aus dem Bergwerk haben. Besonders die Herzöge von Braunschweig versuchten immer wieder, Kontrolle über den Bergbau zu erlangen.
+</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Rammelsberg_mine.jpg">
+
+</div>
+
+</section>
+
+<section id="bergbau">
+
+<h2>Der Bergbau und seine Auswirkungen</h2>
+
+<div class="glass hidden">
+
+<p>
+Der Bergbau am Rammelsberg war für seine Zeit technologisch sehr fortschrittlich. Bergleute entwickelten innovative Techniken zur Förderung von Erz und zur Entwässerung der Minen. Besonders wichtig waren Wasserräder, mit denen Maschinen betrieben wurden.
+</p>
+
+<p>
+Die Arbeit im Bergwerk war jedoch sehr gefährlich. Einstürze, schlechte Luft und schwere körperliche Arbeit gehörten zum Alltag der Bergleute. Trotz dieser Risiken arbeiteten viele Menschen im Bergbau, da er eine wichtige Einnahmequelle darstellte.
+</p>
+
+<p>
+Der wirtschaftliche Erfolg des Bergwerks führte dazu, dass die Stadt Goslar eine wichtige Rolle im Handel spielte. Rohstoffe aus dem Bergwerk wurden in viele Regionen Europas transportiert.
+</p>
+
+</div>
+
+</section>
+
+<section id="karte">
+
+<h2>Regionale Karte</h2>
+
+<div class="glass hidden">
+
+<p>
+Der Rammelsberg liegt im Harzgebirge in der Nähe von Goslar. Auch die Stadt Braunschweig spielte eine wichtige Rolle, da ihre Herzöge Einfluss auf den Bergbau gewinnen wollten.
+</p>
+
+<div id="map"></div>
+
+</div>
+
+</section>
+
+<section id="diagramme">
+
+<h2>Wirtschaftliche Entwicklung</h2>
+
+<div class="glass hidden">
+
+<canvas id="chart1"></canvas>
+
+<p>
+Dieses Diagramm zeigt vereinfacht, wie sich die Erzförderung im Laufe der Jahrhunderte entwickelte. Besonders im Mittelalter war die Förderung sehr hoch.
+</p>
+
+</div>
+
+<div class="glass hidden">
+
+<canvas id="chart2"></canvas>
+
+<p>
+Auch die Bevölkerung der Region wuchs durch den Bergbau stark an. Viele Menschen kamen wegen der Arbeitsplätze in die Region.
+</p>
+
+</div>
+
+</section>
+
+<section id="timeline">
+
+<h2>Historischer Zeitstrahl</h2>
+
+<div class="glass timeline hidden">
+
+<div class="timeline-item">
+<h3>10. Jahrhundert</h3>
+<p>Beginn des Bergbaus am Rammelsberg.</p>
+</div>
+
+<div class="timeline-item">
+<h3>11.–13. Jahrhundert</h3>
+<p>Goslar entwickelt sich zu einer wohlhabenden Handels- und Bergbaustadt.</p>
+</div>
+
+<div class="timeline-item">
+<h3>1552</h3>
+<p>Der Riechenberger Vertrag beendet Konflikte zwischen Goslar und Braunschweig.</p>
+</div>
+
+<div class="timeline-item">
+<h3>19.–20. Jahrhundert</h3>
+<p>Der Bergbau wird industrialisiert und schließlich 1988 eingestellt.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Moderne Industrie der Region</h2>
+
+<div class="glass hidden">
+
+<p>
+Auch heute spielt die Region wirtschaftlich eine wichtige Rolle. Große Industrieunternehmen nutzen die Infrastruktur und Rohstoffe der Region. Besonders die Stahl- und Automobilindustrie sind bedeutend.
+</p>
+
+<p>
+Unternehmen wie Volkswagen oder Salzgitter AG zeigen, wie sich die Wirtschaft der Region vom mittelalterlichen Bergbau hin zur modernen Industrie entwickelt hat.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+Geschichtsprojekt – Rammelsberg, Goslar und Braunschweig
+</footer>
+
+<script>
+
+/* Scroll Animation */
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show")
+}
+})
+})
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el)
+})
+
+/* Karte */
+
+var map=L.map('map').setView([51.906,10.430],11)
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map)
+
+L.marker([51.906,10.430]).addTo(map).bindPopup("Rammelsberg")
+L.marker([51.905,10.427]).addTo(map).bindPopup("Goslar")
+L.marker([52.2689,10.5268]).addTo(map).bindPopup("Braunschweig")
+
+/* Diagramme */
+
+new Chart(document.getElementById('chart1'),{
+type:'line',
+data:{
+labels:["1000","1200","1400","1600","1800","1900"],
+datasets:[{
+label:"Erzförderung",
+data:[20,40,65,50,70,30],
+borderColor:"#0071e3",
+tension:0.4
+}]
+}
+})
+
+new Chart(document.getElementById('chart2'),{
+type:'bar',
+data:{
+labels:["1100","1300","1500","1700","1900"],
+datasets:[{
+label:"Bevölkerung Region",
+data:[2000,5000,8000,12000,20000],
+backgroundColor:"#4a90e2"
+}]
+}
+})
+
+</script>
+
+</body>
+</html>
